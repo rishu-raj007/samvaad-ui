@@ -15,7 +15,7 @@ export const STICKER_PACK = [
   {
     id: 'stk_hi',
     label: 'Namaste / Hi',
-    url: svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect x="14" y="24" width="152" height="132" rx="34" fill="#0D6E6E"/><circle cx="52" cy="60" r="14" fill="#2DD4BF" opacity="0.35"/><text x="90" y="96" text-anchor="middle" font-size="44" font-family="Arial,sans-serif">👋</text><text x="90" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF" font-family="system-ui,sans-serif">Hey there!</text></svg>`),
+    url: svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect x="14" y="24" width="152" height="132" rx="34" fill="#C2410C"/><circle cx="52" cy="60" r="14" fill="#2DD4BF" opacity="0.35"/><text x="90" y="96" text-anchor="middle" font-size="44" font-family="Arial,sans-serif">👋</text><text x="90" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF" font-family="system-ui,sans-serif">Hey there!</text></svg>`),
   },
   {
     id: 'stk_onmyway',

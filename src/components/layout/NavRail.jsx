@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageSquare, Phone, Disc, Users, Settings, Moon, Sun, QrCode } from 'lucide-react';
+import { MessageCircleMore, PhoneCall, Sparkles, Compass, SlidersHorizontal, Moon, Sun, QrCode } from 'lucide-react';
 import { useApp } from '../../store/AppContext.jsx';
 import { BrandMark } from '../auth/AuthScreen.jsx';
 import { Avatar } from '../common/Avatar.jsx';
@@ -21,18 +21,18 @@ export function NavRail() {
   const hasNewStatus = (statuses.recent || []).length > 0;
 
   const items = [
-    { id: 'chats', label: 'Chats', icon: MessageSquare, badge: unreadChatsTotal },
-    { id: 'calls', label: 'Calls', icon: Phone, badge: missedCallsCount, badgeTone: 'danger' },
-    { id: 'updates', label: 'Updates', icon: Disc, dot: hasNewStatus },
-    { id: 'communities', label: 'Communities', icon: Users },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'chats', label: 'Chats', icon: MessageCircleMore, badge: unreadChatsTotal },
+    { id: 'calls', label: 'Calls', icon: PhoneCall, badge: missedCallsCount, badgeTone: 'danger' },
+    { id: 'updates', label: 'Updates', icon: Sparkles, dot: hasNewStatus },
+    { id: 'communities', label: 'Communities', icon: Compass },
+    { id: 'settings', label: 'Settings', icon: SlidersHorizontal },
   ];
 
   const openMyQr = () => {
     if (!user) return;
     const link = getInviteUrl('user', user.inviteToken);
     setQrModal({
-      badge: 'Direct Chat QR',
+      badge: 'Direct Invite QR',
       title: user.name,
       subtitle: `@${user.username}${user.privacy?.hidePhoneNumber ? ' · Mobile number hidden' : ` · ${user.phone}`}`,
       value: link,
@@ -42,99 +42,116 @@ export function NavRail() {
 
   return (
     <>
-      {/* Desktop Left Icon Rail */}
-      <aside className="hidden h-full w-[72px] shrink-0 flex-col items-center justify-between border-r border-slate-200/80 bg-[#FAF9F6] py-4 dark:border-slate-800/90 dark:bg-[#0F151C] md:flex">
-        <div className="flex flex-col items-center gap-5">
-          <button onClick={() => setActiveTab('chats')} title="Aaj-Kal" className="transition hover:scale-105">
-            <BrandMark size={40} />
-          </button>
+      {/* Desktop Top Floating Command Dock — Completely replaces the WhatsApp/Telegram left icon rail */}
+      <header className="hidden h-[62px] shrink-0 items-center justify-between gap-4 px-3 pt-2 md:flex">
+        {/* Brand Identity */}
+        <button
+          onClick={() => setActiveTab('chats')}
+          className="flex items-center gap-2.5 rounded-2xl border border-paper-line/80 bg-[#FCF9F4]/90 px-3 py-1.5 shadow-soft backdrop-blur transition hover:border-brand-300 dark:border-paper-darkLine dark:bg-[#181614]/90"
+        >
+          <BrandMark size={30} />
+          <div className="text-left leading-none">
+            <div className="font-display text-[17px] font-semibold tracking-tight text-[#1D1916] dark:text-[#F4EEE4]">
+              Samvaad
+            </div>
+            <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
+              Dialogue Studio
+            </div>
+          </div>
+        </button>
 
-          <nav className="flex flex-col items-center gap-1.5">
-            {items.map((item) => {
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveTab(item.id)}
-                  title={item.label}
-                  className={`group relative flex h-12 w-12 flex-col items-center justify-center rounded-2xl transition ${
-                    active
-                      ? 'bg-brand-600 text-white shadow-soft dark:bg-teal-500/20 dark:text-teal-300'
-                      : 'text-slate-500 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-white'
-                  }`}
-                >
-                  <item.icon className="h-[20px] w-[20px]" strokeWidth={active ? 2.25 : 1.9} />
-                  {item.badge > 0 && (
-                    <span
-                      className={`absolute right-1.5 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white ${
-                        item.badgeTone === 'danger' ? 'bg-rose-500' : 'bg-emerald-500'
-                      }`}
-                    >
-                      {item.badge > 99 ? '99+' : item.badge}
-                    </span>
-                  )}
-                  {item.dot && !item.badge && (
-                    <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-white dark:ring-[#0F151C]" />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
+        {/* Centered Floating Pill Switcher */}
+        <nav className="flex items-center gap-1 rounded-[22px] border border-paper-line/90 bg-[#FCF9F4]/95 p-1.5 shadow-folio backdrop-blur dark:border-paper-darkLine dark:bg-[#181614]/95">
+          {items.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`relative flex items-center gap-2 rounded-[16px] px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                  active
+                    ? 'bg-[#1D1916] text-[#FCF9F4] shadow-soft dark:bg-brand-600 dark:text-white'
+                    : 'text-stone-600 hover:bg-paper-soft hover:text-[#1D1916] dark:text-stone-400 dark:hover:bg-paper-darkSoft dark:hover:text-[#F4EEE4]'
+                }`}
+              >
+                <item.icon className="h-[15px] w-[15px]" strokeWidth={active ? 2.2 : 1.9} />
+                <span>{item.label}</span>
+                {item.badge > 0 && (
+                  <span
+                    className={`flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold text-white ${
+                      item.badgeTone === 'danger' ? 'bg-rose-600' : 'bg-brand-600 dark:bg-[#1D1916]'
+                    }`}
+                  >
+                    {item.badge > 99 ? '99+' : item.badge}
+                  </span>
+                )}
+                {item.dot && !item.badge && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
+                )}
+              </button>
+            );
+          })}
+        </nav>
 
-        <div className="flex flex-col items-center gap-2.5">
+        {/* Right Quick Controls */}
+        <div className="flex items-center gap-1.5 rounded-2xl border border-paper-line/80 bg-[#FCF9F4]/90 p-1.5 shadow-soft backdrop-blur dark:border-paper-darkLine dark:bg-[#181614]/90">
           <button
             onClick={openMyQr}
-            title="My QR Code & Invite Link"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800"
+            title="My QR & Invite Link"
+            className="flex h-8 w-8 items-center justify-center rounded-xl text-stone-600 transition hover:bg-paper-soft hover:text-brand-600 dark:text-stone-400 dark:hover:bg-paper-darkSoft dark:hover:text-brand-300"
           >
-            <QrCode className="h-[19px] w-[19px]" />
+            <QrCode className="h-4 w-4" />
           </button>
           <button
             onClick={toggleTheme}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800"
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            className="flex h-8 w-8 items-center justify-center rounded-xl text-stone-600 transition hover:bg-paper-soft hover:text-brand-600 dark:text-stone-400 dark:hover:bg-paper-darkSoft dark:hover:text-brand-300"
           >
-            {theme === 'dark' ? <Sun className="h-[19px] w-[19px]" /> : <Moon className="h-[19px] w-[19px]" />}
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
           <button
             onClick={() => setActiveTab('settings')}
             title={`${user?.name} (@${user?.username})`}
-            className="mt-1 rounded-full transition hover:scale-105"
+            className="ml-0.5 flex items-center gap-2 rounded-xl pl-0.5 pr-2 py-0.5 transition hover:bg-paper-soft dark:hover:bg-paper-darkSoft"
           >
-            <Avatar name={user?.name} color={user?.avatarColor} url={user?.avatarUrl} size={36} online />
+            <Avatar name={user?.name} color={user?.avatarColor} url={user?.avatarUrl} size={28} online />
+            <span className="hidden font-mono text-[11px] font-medium text-stone-600 dark:text-stone-300 lg:inline">
+              @{user?.username}
+            </span>
           </button>
         </div>
-      </aside>
+      </header>
 
-      {/* Mobile Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 flex h-16 items-center justify-around border-t border-slate-200 bg-white/95 px-2 backdrop-blur dark:border-slate-800 dark:bg-[#0F151C]/95 md:hidden">
+      {/* Mobile Floating Bottom Pill Dock */}
+      <nav className="fixed bottom-3 left-3 right-3 z-30 flex h-[60px] items-center justify-around rounded-[24px] border border-paper-line bg-[#FCF9F4]/95 px-2 shadow-float backdrop-blur dark:border-paper-darkLine dark:bg-[#181614]/95 md:hidden">
         {items.map((item) => {
           const active = activeTab === item.id;
           return (
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`relative flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[10px] font-semibold transition ${
-                active ? 'text-brand-600 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'
+              className={`relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-semibold transition ${
+                active
+                  ? 'bg-[#1D1916] text-[#FCF9F4] dark:bg-brand-600 dark:text-white'
+                  : 'text-stone-500 dark:text-stone-400'
               }`}
             >
               <div className="relative">
-                <item.icon className="h-5 w-5" strokeWidth={active ? 2.3 : 1.9} />
+                <item.icon className="h-[18px] w-[18px]" strokeWidth={active ? 2.2 : 1.9} />
                 {item.badge > 0 && (
                   <span
-                    className={`absolute -right-2 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold text-white ${
-                      item.badgeTone === 'danger' ? 'bg-rose-500' : 'bg-emerald-500'
+                    className={`absolute -right-2 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold text-white ${
+                      item.badgeTone === 'danger' ? 'bg-rose-600' : 'bg-brand-600'
                     }`}
                   >
                     {item.badge > 9 ? '9+' : item.badge}
                   </span>
                 )}
                 {item.dot && !item.badge && (
-                  <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-brand-500" />
+                  <span className="absolute -right-1 -top-0.5 h-1.5 w-1.5 rounded-full bg-brand-500" />
                 )}
               </div>
-              <span>{item.label}</span>
+              <span className="truncate">{item.label}</span>
             </button>
           );
         })}

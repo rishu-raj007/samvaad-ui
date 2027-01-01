@@ -96,7 +96,7 @@ export function ChatWindow({ conversation, onBackMobile }) {
         ...prev,
         [msg.conversationId]: (prev[msg.conversationId] || []).map((m) => (m._id === msg._id ? res.message : m)),
       }));
-      toast((res.message.starredBy || []).includes(user._id) ? 'Message starred' : 'Star removed', 'success');
+      toast((res.message.starredBy || []).includes(user._id) ? 'Note starred' : 'Star removed', 'success');
     } else if (action === 'pin') {
       await api(`/api/messages/${msg._id}/pin`, { method: 'POST' });
       await refreshConversations();
@@ -138,15 +138,20 @@ export function ChatWindow({ conversation, onBackMobile }) {
 
   if (!conversation && !pendingPeer) {
     return (
-      <div className="chat-canvas-bg hidden flex-1 flex-col items-center justify-center p-8 text-center md:flex">
-        <div className="max-w-sm rounded-3xl border border-slate-200/80 bg-white/90 p-8 shadow-soft backdrop-blur dark:border-slate-800 dark:bg-[#141B23]/90">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-teal-950/60 dark:text-teal-300">
-            <Lock className="h-6 w-6" />
-          </div>
-          <h2 className="text-lg font-bold tracking-tight">Aaj-Kal Messaging</h2>
-          <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Select a conversation or search by mobile number or <code className="font-mono">@username</code> to start chatting immediately — no friend requests required.
+      <div className="folio-card dialogue-paper hidden flex-1 flex-col items-center justify-center p-10 text-center md:flex">
+        <div className="max-w-md space-y-4">
+          <span className="inline-block rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-700 dark:border-brand-800 dark:bg-brand-600/15 dark:text-brand-300">
+            Samvaad Dialogue Studio
+          </span>
+          <h2 className="font-display text-3xl font-medium tracking-tight text-[#1D1916] dark:text-[#F4EEE4]">
+            Choose a dialogue to open your desk.
+          </h2>
+          <p className="text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+            Start a direct conversation by mobile number or <code className="font-mono text-brand-700 dark:text-brand-300">@username</code>. Zero friend requests, zero feeds — pure focused communication.
           </p>
+          <div className="flex items-center justify-center gap-2 pt-2 font-mono text-[10px] text-stone-400">
+            <Lock className="h-3.5 w-3.5 text-brand-600" /> Disappearing timers · Unknown-sender inbox · View-once media
+          </div>
         </div>
       </div>
     );
@@ -166,7 +171,7 @@ export function ChatWindow({ conversation, onBackMobile }) {
   const acceptUnknown = async () => {
     await api(`/api/chats/${conversation._id}/accept-unknown`, { method: 'POST' });
     await refreshConversations();
-    toast('Moved to main chats inbox', 'success');
+    toast('Moved to main dialogues index', 'success');
   };
 
   const blockPeer = async () => {
@@ -186,57 +191,51 @@ export function ChatWindow({ conversation, onBackMobile }) {
   };
 
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col">
+    <div className="folio-card flex h-full min-w-0 flex-1 flex-col overflow-hidden rounded-none md:rounded-[28px]">
       {/* Header */}
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 px-3 backdrop-blur dark:border-slate-800 dark:bg-[#131A22]/95 md:px-5">
+      <header className="flex h-[68px] shrink-0 items-center justify-between border-b border-paper-line bg-[#FCF9F4]/95 px-4 backdrop-blur dark:border-paper-darkLine dark:bg-[#181614]/95 md:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <button
-            onClick={onBackMobile}
-            className="rounded-full p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden"
-          >
+          <button onClick={onBackMobile} className="rounded-xl p-1.5 text-stone-500 hover:bg-paper-soft md:hidden">
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <button
-            onClick={() => conversation && setInfoOpen((v) => !v)}
-            className="flex min-w-0 items-center gap-3 text-left"
-          >
+          <button onClick={() => conversation && setInfoOpen((v) => !v)} className="flex min-w-0 items-center gap-3 text-left">
             <Avatar
               name={title}
               color={color}
               url={peer?.avatarUrl}
-              size={40}
+              size={42}
               online={Boolean(peer && isOnline && !isSelf)}
               icon={conversation?.isAnnouncementOnly ? <Megaphone className="h-4 w-4" /> : null}
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <h2 className="truncate text-sm font-bold">{title}</h2>
+              <div className="flex items-center gap-2">
+                <h2 className="truncate font-display text-[17px] font-semibold tracking-tight">{title}</h2>
                 {conversation?.isAnnouncementOnly && (
-                  <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[9px] font-bold uppercase text-brand-700 dark:bg-teal-900/50 dark:text-teal-300">
-                    Announcements
+                  <span className="rounded-md bg-brand-100 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-brand-700 dark:bg-brand-600/20 dark:text-brand-300">
+                    Broadcast
                   </span>
                 )}
                 {conversation?.disappearingTimerSec > 0 && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                  <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                     <Clock className="h-2.5 w-2.5" /> {formatTimerLabel(conversation.disappearingTimerSec)}
                   </span>
                 )}
               </div>
-              <div className="truncate text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="truncate text-[11px] text-stone-500 dark:text-stone-400">
                 {typing ? (
-                  <span className="font-semibold text-brand-600 dark:text-teal-300">
-                    {typing.mode === 'recording' ? 'recording voice note…' : `${isGroup ? `${typing.userName} is ` : ''}typing…`}
+                  <span className="font-semibold text-brand-600 dark:text-brand-400">
+                    {typing.mode === 'recording' ? 'recording voice memo…' : `${isGroup ? `${typing.userName} is ` : ''}writing…`}
                   </span>
                 ) : isPending ? (
-                  `@${peer.username} · Conversation starts on first message`
+                  `@${peer.username} · Creates dialogue on first message`
                 ) : isSelf ? (
-                  'Private space for notes & saved media'
+                  'Personal notebook & saved drafts'
                 ) : isGroup ? (
-                  `${conversation.participants.length} members`
+                  `${conversation.participants.length} participants`
                 ) : isOnline ? (
-                  <span className="text-emerald-600 dark:text-emerald-400">Online</span>
+                  <span className="font-medium text-emerald-600 dark:text-emerald-400">Active now</span>
                 ) : peer?.phoneHidden ? (
-                  `@${peer.username} · Phone hidden`
+                  `@${peer.username} · Number hidden`
                 ) : (
                   `@${peer?.username || 'user'}`
                 )}
@@ -245,7 +244,7 @@ export function ChatWindow({ conversation, onBackMobile }) {
           </button>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 rounded-2xl border border-paper-line bg-paper-bg/70 p-1 dark:border-paper-darkLine dark:bg-paper-darkSoft">
           {!isSelf && (peer || isGroup) && (
             <>
               <button
@@ -258,10 +257,10 @@ export function ChatWindow({ conversation, onBackMobile }) {
                     targetUserIds: isGroup ? conversation.participants.filter((id) => id !== user._id) : [peer._id],
                   })
                 }
-                className="rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-slate-800"
+                className="rounded-xl p-2 text-stone-600 transition hover:bg-[#FCF9F4] hover:text-brand-600 dark:text-stone-300 dark:hover:bg-[#181614]"
                 title="Voice call"
               >
-                <Phone className="h-[18px] w-[18px]" />
+                <Phone className="h-[17px] w-[17px]" />
               </button>
               <button
                 onClick={() =>
@@ -273,102 +272,92 @@ export function ChatWindow({ conversation, onBackMobile }) {
                     targetUserIds: isGroup ? conversation.participants.filter((id) => id !== user._id) : [peer._id],
                   })
                 }
-                className="rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-slate-800"
+                className="rounded-xl p-2 text-stone-600 transition hover:bg-[#FCF9F4] hover:text-brand-600 dark:text-stone-300 dark:hover:bg-[#181614]"
                 title="Video call"
               >
-                <Video className="h-[18px] w-[18px]" />
+                <Video className="h-[17px] w-[17px]" />
               </button>
             </>
           )}
           <button
             onClick={() => { setSearchOpen((v) => !v); setSearchQuery(''); }}
-            className={`rounded-xl p-2 transition ${searchOpen ? 'bg-brand-50 text-brand-700 dark:bg-teal-900/40 dark:text-teal-300' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'}`}
-            title="Search in chat"
+            className={`rounded-xl p-2 transition ${searchOpen ? 'bg-brand-600 text-white' : 'text-stone-600 hover:bg-[#FCF9F4] dark:text-stone-300 dark:hover:bg-[#181614]'}`}
+            title="Search dialogue"
           >
-            <Search className="h-[18px] w-[18px]" />
+            <Search className="h-[17px] w-[17px]" />
           </button>
           {conversation && (
             <button
               onClick={() => setInfoOpen((v) => !v)}
-              className={`rounded-xl p-2 transition ${infoOpen ? 'bg-brand-50 text-brand-700 dark:bg-teal-900/40 dark:text-teal-300' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'}`}
-              title="Chat details"
+              className={`rounded-xl p-2 transition ${infoOpen ? 'bg-[#1D1916] text-white dark:bg-brand-600' : 'text-stone-600 hover:bg-[#FCF9F4] dark:text-stone-300 dark:hover:bg-[#181614]'}`}
+              title="Dialogue details"
             >
-              <Info className="h-[18px] w-[18px]" />
+              <Info className="h-[17px] w-[17px]" />
             </button>
           )}
         </div>
       </header>
 
-      {/* In-chat Search Bar */}
+      {/* Search Strip */}
       {searchOpen && (
-        <div className="flex items-center gap-2 border-b border-slate-200/80 bg-white px-4 py-2 dark:border-slate-800 dark:bg-[#141B23]">
-          <Search className="h-4 w-4 text-slate-400" />
-          <input
-            autoFocus
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search messages in this chat…"
-            className="flex-1 bg-transparent text-xs outline-none"
-          />
-          <span className="text-[11px] text-slate-400">{searchQuery ? `${filteredMsgs.length} found` : ''}</span>
-          <button onClick={() => { setSearchOpen(false); setSearchQuery(''); }} className="rounded p-1 text-slate-400 hover:bg-slate-100">
-            <X className="h-4 w-4" />
-          </button>
+        <div className="flex items-center gap-2 border-b border-paper-line bg-paper-bg/70 px-5 py-2 dark:border-paper-darkLine dark:bg-paper-darkSoft">
+          <Search className="h-4 w-4 text-stone-400" />
+          <input autoFocus value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search entries in this dialogue…" className="flex-1 bg-transparent text-xs outline-none" />
+          <span className="font-mono text-[10px] text-stone-400">{searchQuery ? `${filteredMsgs.length} match` : ''}</span>
+          <button onClick={() => { setSearchOpen(false); setSearchQuery(''); }} className="rounded p-1 text-stone-400 hover:bg-paper-soft"><X className="h-4 w-4" /></button>
         </div>
       )}
 
-      {/* Pinned Message Banner */}
+      {/* Pinned Strip */}
       {pinnedMsg && !searchOpen && (
         <button
           onClick={() => jumpToMessage(pinnedMsg._id)}
-          className="flex items-center gap-2 border-b border-slate-200/80 bg-brand-50/70 px-4 py-2 text-left text-xs transition hover:bg-brand-50 dark:border-slate-800 dark:bg-teal-950/30"
+          className="flex items-center gap-2 border-b border-paper-line bg-brand-50/70 px-5 py-2 text-left text-xs transition hover:bg-brand-100/60 dark:border-paper-darkLine dark:bg-brand-600/10"
         >
-          <Pin className="h-3.5 w-3.5 shrink-0 text-brand-600 dark:text-teal-300" />
-          <span className="font-semibold text-brand-700 dark:text-teal-300">Pinned:</span>
-          <span className="truncate text-slate-600 dark:text-slate-300">{pinnedMsg.text || pinnedMsg.kind}</span>
+          <Pin className="h-3.5 w-3.5 shrink-0 text-brand-600" />
+          <span className="font-mono text-[10px] font-bold uppercase text-brand-700 dark:text-brand-300">Pinned</span>
+          <span className="truncate text-stone-600 dark:text-stone-300">{pinnedMsg.text || pinnedMsg.kind}</span>
         </button>
       )}
 
-      {/* Unknown-Sender Inbox Action Banner */}
+      {/* Unknown-Sender Banner */}
       {conversation?.inUnknownInbox && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/80 bg-amber-50 px-4 py-2.5 text-xs dark:border-amber-900/50 dark:bg-amber-950/30">
-          <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/70 bg-amber-50 px-5 py-2.5 text-xs dark:border-amber-900/50 dark:bg-amber-950/30">
+          <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200">
             <ShieldAlert className="h-4 w-4 shrink-0" />
-            <span>
-              <strong>Unknown sender</strong> — not in your synced contacts. No friend request required.
-            </span>
+            <span><strong>Unknown sender</strong> — outside your synced contacts.</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <button onClick={acceptUnknown} className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-2.5 py-1 font-semibold text-white hover:bg-brand-700">
+            <button onClick={acceptUnknown} className="inline-flex items-center gap-1 rounded-xl bg-brand-600 px-3 py-1 font-semibold text-white hover:bg-brand-700">
               <CheckCircle2 className="h-3.5 w-3.5" /> Accept
             </button>
-            <button onClick={blockPeer} className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+            <button onClick={blockPeer} className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-1 font-semibold text-stone-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
               <Ban className="h-3.5 w-3.5" /> Block
             </button>
-            <button onClick={reportPeer} className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 font-semibold text-white hover:bg-rose-700">
+            <button onClick={reportPeer} className="inline-flex items-center gap-1 rounded-xl bg-rose-600 px-3 py-1 font-semibold text-white hover:bg-rose-700">
               <Flag className="h-3.5 w-3.5" /> Report
             </button>
           </div>
         </div>
       )}
 
-      {/* Messages Canvas */}
-      <div className="chat-canvas-bg flex-1 overflow-y-auto py-4">
+      {/* Ruled Studio Dialogue Stream */}
+      <div className="dialogue-paper flex-1 overflow-y-auto py-4">
         {isPending ? (
-          <div className="mx-auto mt-10 max-w-sm rounded-3xl border border-slate-200/80 bg-white/95 p-6 text-center shadow-soft dark:border-slate-800 dark:bg-[#141B23]">
-            <Avatar name={pendingPeer.name} color={pendingPeer.avatarColor} size={56} />
-            <h3 className="mt-3 text-base font-bold">{pendingPeer.name}</h3>
-            <p className="text-xs text-slate-500">@{pendingPeer.username}</p>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              No need to save their mobile number or send a friend request. This private chat will be created automatically when you send your first message.
+          <div className="mx-auto mt-10 max-w-sm rounded-3xl border border-paper-line bg-[#FCF9F4] p-7 text-center shadow-folio dark:border-paper-darkLine dark:bg-[#1E1B18]">
+            <Avatar name={pendingPeer.name} color={pendingPeer.avatarColor} size={60} />
+            <h3 className="mt-3 font-display text-xl font-semibold">{pendingPeer.name}</h3>
+            <p className="font-mono text-xs text-stone-500">@{pendingPeer.username}</p>
+            <p className="mt-3 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+              Send your first note to open this private dialogue — no friend request or saved phone number needed.
             </p>
           </div>
         ) : filteredMsgs.length === 0 ? (
-          <div className="flex h-full items-center justify-center p-6 text-xs text-slate-400">
-            {searchQuery ? 'No messages match your search.' : 'No messages yet — say hello!'}
+          <div className="flex h-full items-center justify-center p-6 font-mono text-xs text-stone-400">
+            {searchQuery ? 'No entries match your search.' : 'Blank page — begin the dialogue below.'}
           </div>
         ) : (
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             {filteredMsgs.map((msg, idx) => {
               const prev = filteredMsgs[idx - 1];
               const sender = participantMap.get(msg.senderId);
@@ -391,11 +380,11 @@ export function ChatWindow({ conversation, onBackMobile }) {
               );
             })}
             {typing && (
-              <div className="flex items-center gap-2 px-6 pt-2">
-                <div className="inline-flex items-center gap-1 rounded-2xl border border-slate-200/70 bg-white px-3.5 py-2.5 shadow-soft dark:border-slate-800 dark:bg-[#1A232E]">
-                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-brand-600 dark:bg-teal-400" />
-                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-brand-600 dark:bg-teal-400" />
-                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-brand-600 dark:bg-teal-400" />
+              <div className="flex items-center gap-2 px-7 pt-2">
+                <div className="inline-flex items-center gap-1 rounded-xl border border-paper-line bg-white px-3.5 py-2.5 shadow-soft dark:border-paper-darkLine dark:bg-[#1E1C19]">
+                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-brand-600" />
+                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-brand-600" />
+                  <span className="typing-dot h-1.5 w-1.5 rounded-full bg-brand-600" />
                 </div>
               </div>
             )}
@@ -404,21 +393,23 @@ export function ChatWindow({ conversation, onBackMobile }) {
         )}
       </div>
 
-      {/* Composer */}
-      <Composer
-        conversation={conversation}
-        replyTo={replyTo}
-        editingMsg={editingMsg}
-        onCancelReply={() => setReplyTo(null)}
-        onCancelEdit={() => setEditingMsg(null)}
-        disabledReason={
-          conversation?.isBlockedPeer
-            ? 'You blocked this user. Unblock them in Chat Details to send messages.'
-            : !canPost
-              ? 'Only community admins and moderators can post in this announcement group.'
-              : null
-        }
-      />
+      {/* Floating Capsule Composer */}
+      <div className="dialogue-paper pb-16 md:pb-0">
+        <Composer
+          conversation={conversation}
+          replyTo={replyTo}
+          editingMsg={editingMsg}
+          onCancelReply={() => setReplyTo(null)}
+          onCancelEdit={() => setEditingMsg(null)}
+          disabledReason={
+            conversation?.isBlockedPeer
+              ? 'You blocked this user. Unblock them in Dialogue Details to send messages.'
+              : !canPost
+                ? 'Only community admins and moderators can post in this announcement group.'
+                : null
+          }
+        />
+      </div>
     </div>
   );
 }

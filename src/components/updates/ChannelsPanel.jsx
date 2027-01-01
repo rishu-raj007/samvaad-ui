@@ -127,7 +127,7 @@ export function ChannelsPanel() {
   return (
     <div className="flex h-full overflow-hidden">
       {/* Left: Subscribed + Discover */}
-      <aside className="flex h-full w-full shrink-0 flex-col border-r border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#131A22] md:w-[340px]">
+      <aside className="flex h-full w-full shrink-0 flex-col border-r border-paper-line bg-[#FCF9F4] dark:border-paper-darkLine dark:bg-[#181614] md:w-[340px]">
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
           <div>
             <h2 className="text-sm font-bold">Broadcast Channels</h2>
@@ -142,7 +142,7 @@ export function ChannelsPanel() {
         </div>
 
         <div className="px-4 pb-2">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-[#F5F4EF] px-3 py-1.5 dark:border-slate-700 dark:bg-[#0E141B]">
+          <div className="flex items-center gap-2 rounded-xl border border-paper-line bg-[#F3EDE2] px-3 py-1.5 dark:border-paper-darkLine dark:bg-[#151311]">
             <Search className="h-3.5 w-3.5 text-slate-400" />
             <input
               value={searchQ}
@@ -162,7 +162,7 @@ export function ChannelsPanel() {
               key={cat}
               onClick={() => { setCategory(cat); refreshChannels(searchQ, cat); }}
               className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
-                category === cat ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'
+                category === cat ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500 dark:bg-paper-darkSoft dark:text-slate-300'
               }`}
             >
               {cat}
@@ -180,14 +180,14 @@ export function ChannelsPanel() {
                 key={ch._id}
                 onClick={() => setSelectedId(ch._id)}
                 className={`flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition ${
-                  activeChannel?._id === ch._id ? 'bg-brand-50 dark:bg-teal-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                  activeChannel?._id === ch._id ? 'bg-brand-50 dark:bg-brand-600/15' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <Avatar name={ch.name} color={ch.avatarColor} size={40} icon={<Radio className="h-4 w-4" />} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1 truncate text-xs font-bold">
                     <span className="truncate">{ch.name}</span>
-                    {ch.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />}
+                    {ch.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-brand-600 dark:text-brand-400" />}
                   </div>
                   <div className="truncate text-[11px] text-slate-500">
                     {ch.subscriberCount} subscriber{ch.subscriberCount === 1 ? '' : 's'} · {ch.category}
@@ -205,21 +205,21 @@ export function ChannelsPanel() {
               <div
                 key={ch._id}
                 onClick={() => setSelectedId(ch._id)}
-                className="flex cursor-pointer items-center justify-between gap-2 rounded-2xl border border-slate-200/70 p-2.5 hover:border-brand-500/40 dark:border-slate-800"
+                className="flex cursor-pointer items-center justify-between gap-2 rounded-2xl border border-paper-line/70 p-2.5 hover:border-brand-500/40 dark:border-paper-darkLine"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Avatar name={ch.name} color={ch.avatarColor} size={36} icon={<Radio className="h-3.5 w-3.5" />} />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 truncate text-xs font-bold">
                       <span className="truncate">{ch.name}</span>
-                      {ch.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-teal-600" />}
+                      {ch.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-brand-600" />}
                     </div>
                     <div className="truncate text-[10px] text-slate-500">{ch.subscriberCount} subscribers</div>
                   </div>
                 </div>
                 <button
                   onClick={(e) => { e.stopPropagation(); toggleSubscribe(ch._id); }}
-                  className="shrink-0 rounded-lg bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 hover:bg-brand-100 dark:bg-teal-950/60 dark:text-teal-300"
+                  className="shrink-0 rounded-lg bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 hover:bg-brand-100 dark:bg-brand-600/20 dark:text-brand-300"
                 >
                   Subscribe
                 </button>
@@ -237,14 +237,14 @@ export function ChannelsPanel() {
           </div>
         ) : (
           <>
-            <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-5 dark:border-slate-800 dark:bg-[#131A22]">
+            <header className="flex h-16 shrink-0 items-center justify-between border-b border-paper-line bg-[#FCF9F4] px-5 dark:border-paper-darkLine dark:bg-[#181614]">
               <div className="flex min-w-0 items-center gap-3">
                 <Avatar name={activeChannel.name} color={activeChannel.avatarColor} size={40} icon={<Radio className="h-4 w-4" />} />
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <h2 className="truncate text-sm font-bold">{activeChannel.name}</h2>
-                    {activeChannel.verified && <BadgeCheck className="h-4 w-4 text-teal-600 dark:text-teal-400" />}
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-slate-500 dark:bg-slate-800">
+                    {activeChannel.verified && <BadgeCheck className="h-4 w-4 text-brand-600 dark:text-brand-400" />}
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-slate-500 dark:bg-paper-darkSoft">
                       {activeChannel.visibility}
                     </span>
                   </div>
@@ -256,7 +256,7 @@ export function ChannelsPanel() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => openQr(activeChannel)}
-                  className="rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                  className="rounded-xl border border-paper-line p-2 text-slate-500 hover:bg-slate-50 dark:border-paper-darkLine dark:hover:bg-slate-800"
                   title="Channel QR & invite link"
                 >
                   <QrCode className="h-4 w-4" />
@@ -265,7 +265,7 @@ export function ChannelsPanel() {
                   onClick={() => toggleSubscribe(activeChannel._id)}
                   className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                     activeChannel.isSubscribed
-                      ? 'border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300'
+                      ? 'border border-paper-line text-slate-600 hover:bg-slate-50 dark:border-paper-darkLine dark:text-slate-300'
                       : 'bg-brand-600 text-white hover:bg-brand-700'
                   }`}
                 >
@@ -274,9 +274,9 @@ export function ChannelsPanel() {
               </div>
             </header>
 
-            <div className="chat-canvas-bg flex-1 overflow-y-auto p-6">
+            <div className="dialogue-paper flex-1 overflow-y-auto p-6">
               <div className="mx-auto max-w-2xl space-y-4">
-                <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-[#141B23]/90">
+                <div className="rounded-2xl border border-paper-line/80 bg-white/90 p-4 text-center text-xs text-slate-500 dark:border-paper-darkLine dark:bg-[#1C1916]/90">
                   {activeChannel.description || 'Broadcast channel updates appear here.'}
                   <div className="mt-1 text-[10px] text-slate-400">Subscriptions are private and separate from personal user profiles.</div>
                 </div>
@@ -285,7 +285,7 @@ export function ChannelsPanel() {
                   const grouped = new Map();
                   for (const r of post.reactions || []) grouped.set(r.emoji, (grouped.get(r.emoji) || 0) + 1);
                   return (
-                    <article key={post._id} className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-soft dark:border-slate-800 dark:bg-[#1A232E]">
+                    <article key={post._id} className="rounded-2xl border border-paper-line/80 bg-white p-4 shadow-soft dark:border-paper-darkLine dark:bg-[#221F1B]">
                       {post.kind === 'poll' && post.poll ? (
                         <div className="space-y-2">
                           <h4 className="text-sm font-bold">{post.poll.question}</h4>
@@ -300,7 +300,7 @@ export function ChannelsPanel() {
                                   key={opt.id}
                                   onClick={() => votePost(post._id, opt.id)}
                                   className={`relative w-full overflow-hidden rounded-xl border px-3 py-2 text-left text-xs transition ${
-                                    voted ? 'border-brand-500 bg-brand-50 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700'
+                                    voted ? 'border-brand-500 bg-brand-50 dark:bg-brand-600/15' : 'border-paper-line dark:border-paper-darkLine'
                                   }`}
                                 >
                                   <div className="absolute inset-y-0 left-0 bg-brand-500/15 transition-all" style={{ width: `${pct}%` }} />
@@ -317,13 +317,13 @@ export function ChannelsPanel() {
                         <p className="text-sm leading-relaxed whitespace-pre-wrap">{post.text}</p>
                       )}
 
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-paper-darkLine">
                         <div className="flex flex-wrap items-center gap-1">
                           {Array.from(grouped.entries()).map(([em, cnt]) => (
                             <button
                               key={em}
                               onClick={() => reactPost(post._id, em)}
-                              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] dark:border-slate-700 dark:bg-slate-800"
+                              className="inline-flex items-center gap-1 rounded-full border border-paper-line bg-slate-50 px-2 py-0.5 text-[11px] dark:border-paper-darkLine dark:bg-paper-darkSoft"
                             >
                               {em} <span className="font-semibold tabular-nums">{cnt}</span>
                             </button>
@@ -350,7 +350,7 @@ export function ChannelsPanel() {
             </div>
 
             {activeChannel.canPost ? (
-              <form onSubmit={publishPost} className="flex items-center gap-2 border-t border-slate-200/80 bg-white px-5 py-3 dark:border-slate-800 dark:bg-[#131A22]">
+              <form onSubmit={publishPost} className="flex items-center gap-2 border-t border-paper-line/80 bg-white px-5 py-3 dark:border-paper-darkLine dark:bg-[#1C1916]">
                 <button
                   type="button"
                   onClick={() => setPollOpen(true)}
@@ -363,14 +363,14 @@ export function ChannelsPanel() {
                   value={postText}
                   onChange={(e) => setPostText(e.target.value)}
                   placeholder={`Broadcast an update to ${activeChannel.name}…`}
-                  className="flex-1 rounded-xl border border-slate-200 bg-[#F5F4EF] px-4 py-2 text-sm outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-[#1A232E]"
+                  className="flex-1 rounded-xl border border-paper-line bg-[#F3EDE2] px-4 py-2 text-sm outline-none focus:border-brand-500 focus:bg-white dark:border-paper-darkLine dark:bg-[#221F1B]"
                 />
                 <button type="submit" className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white hover:bg-brand-700">
                   <Send className="h-4 w-4" />
                 </button>
               </form>
             ) : (
-              <div className="border-t border-slate-200/80 bg-white py-3 text-center text-xs text-slate-400 dark:border-slate-800 dark:bg-[#131A22]">
+              <div className="border-t border-paper-line/80 bg-white py-3 text-center text-xs text-slate-400 dark:border-paper-darkLine dark:bg-[#1C1916]">
                 Only channel admins & moderators can broadcast posts. You can react and vote in polls.
               </div>
             )}
@@ -381,19 +381,19 @@ export function ChannelsPanel() {
       {/* Create Channel Modal */}
       {createOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm" onClick={() => setCreateOpen(false)}>
-          <form onSubmit={createChannel} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-3 rounded-3xl bg-white p-6 shadow-elevated dark:bg-[#141B23]">
+          <form onSubmit={createChannel} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-3 rounded-3xl bg-white p-6 shadow-elevated dark:bg-[#1C1916]">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold">Create Broadcast Channel</h3>
               <button type="button" onClick={() => setCreateOpen(false)} className="rounded-full p-1 text-slate-400 hover:bg-slate-100"><X className="h-5 w-5" /></button>
             </div>
-            <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Channel name" required className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900" />
-            <input value={newHandle} onChange={(e) => setNewHandle(e.target.value)} placeholder="Handle (e.g. my_updates)" className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs outline-none dark:border-slate-700 dark:bg-slate-900" />
-            <textarea rows={2} value={newDesc} onChange={(e) => setNewDesc(e.target.value)} placeholder="What is this channel about?" className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs outline-none dark:border-slate-700 dark:bg-slate-900" />
+            <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Channel name" required className="w-full rounded-xl border border-paper-line px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 dark:border-paper-darkLine dark:bg-paper-darkSoft" />
+            <input value={newHandle} onChange={(e) => setNewHandle(e.target.value)} placeholder="Handle (e.g. my_updates)" className="w-full rounded-xl border border-paper-line px-3.5 py-2 text-xs outline-none dark:border-paper-darkLine dark:bg-paper-darkSoft" />
+            <textarea rows={2} value={newDesc} onChange={(e) => setNewDesc(e.target.value)} placeholder="What is this channel about?" className="w-full rounded-xl border border-paper-line px-3.5 py-2 text-xs outline-none dark:border-paper-darkLine dark:bg-paper-darkSoft" />
             <div className="grid grid-cols-2 gap-2">
-              <select value={newCat} onChange={(e) => setNewCat(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+              <select value={newCat} onChange={(e) => setNewCat(e.target.value)} className="rounded-xl border border-paper-line px-3 py-2 text-xs dark:border-paper-darkLine dark:bg-paper-darkSoft">
                 {CATEGORIES.filter((c) => c !== 'All').map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
-              <select value={newVis} onChange={(e) => setNewVis(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+              <select value={newVis} onChange={(e) => setNewVis(e.target.value)} className="rounded-xl border border-paper-line px-3 py-2 text-xs dark:border-paper-darkLine dark:bg-paper-darkSoft">
                 <option value="public">Public (Discoverable)</option>
                 <option value="private">Private (Invite only)</option>
               </select>
@@ -406,11 +406,11 @@ export function ChannelsPanel() {
       {/* Channel Poll Modal */}
       {pollOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm" onClick={() => setPollOpen(false)}>
-          <form onSubmit={publishPoll} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-3 rounded-3xl bg-white p-6 shadow-elevated dark:bg-[#141B23]">
+          <form onSubmit={publishPoll} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-3 rounded-3xl bg-white p-6 shadow-elevated dark:bg-[#1C1916]">
             <h3 className="text-base font-bold">Broadcast Channel Poll</h3>
-            <input value={pollQ} onChange={(e) => setPollQ(e.target.value)} placeholder="Poll question…" required className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+            <input value={pollQ} onChange={(e) => setPollQ(e.target.value)} placeholder="Poll question…" required className="w-full rounded-xl border border-paper-line px-3.5 py-2 text-sm dark:border-paper-darkLine dark:bg-paper-darkSoft" />
             {pollOpts.map((o, idx) => (
-              <input key={idx} value={o} onChange={(e) => setPollOpts((a) => a.map((v, i) => (i === idx ? e.target.value : v)))} placeholder={`Option ${idx + 1}`} className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+              <input key={idx} value={o} onChange={(e) => setPollOpts((a) => a.map((v, i) => (i === idx ? e.target.value : v)))} placeholder={`Option ${idx + 1}`} className="w-full rounded-xl border border-paper-line px-3.5 py-2 text-xs dark:border-paper-darkLine dark:bg-paper-darkSoft" />
             ))}
             {pollOpts.length < 5 && (
               <button type="button" onClick={() => setPollOpts((a) => [...a, ''])} className="text-xs font-semibold text-brand-600">+ Add option</button>

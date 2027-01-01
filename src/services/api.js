@@ -1,5 +1,5 @@
-const TOKEN_KEY = 'aajkal_access_token';
-const REFRESH_KEY = 'aajkal_refresh_token';
+const TOKEN_KEY = 'samvaad_access_token';
+const REFRESH_KEY = 'samvaad_refresh_token';
 
 export function getAccessToken() {
   return localStorage.getItem(TOKEN_KEY) || '';

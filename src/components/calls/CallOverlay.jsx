@@ -62,12 +62,12 @@ export function CallOverlay() {
       : `Ringing ${callState.callType} call…`;
 
   return (
-    <div className="fixed inset-0 z-[80] flex flex-col items-center justify-between bg-gradient-to-br from-[#071A1D] via-[#0B2C30] to-[#081217] p-6 text-white backdrop-blur-xl">
+    <div className="fixed inset-0 z-[80] flex flex-col items-center justify-between bg-gradient-to-br from-[#1B120E] via-[#2B1810] to-[#110F18] p-6 text-[#F8F3EA] backdrop-blur-xl">
       {/* Top status */}
       <div className="text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-teal-200">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-amber-200">
           {callState.isGroup ? <Users className="h-3.5 w-3.5" /> : callState.callType === 'video' ? <Video className="h-3.5 w-3.5" /> : <Phone className="h-3.5 w-3.5" />}
-          Aaj-Kal WebRTC {callState.isGroup ? 'Group Room' : 'Encrypted Signaling'}
+          Samvaad WebRTC {callState.isGroup ? 'Group Room' : 'Encrypted Signaling'}
         </span>
       </div>
 
@@ -77,16 +77,16 @@ export function CallOverlay() {
           <video ref={remoteVideoRef} autoPlay playsInline className="h-full max-h-[65vh] w-full rounded-3xl bg-black/50 object-cover shadow-2xl" />
         ) : (
           <div className="flex flex-col items-center text-center">
-            <div className={callState.phase !== 'connected' ? 'animate-pulse rounded-full ring-4 ring-teal-400/40 ring-offset-8 ring-offset-transparent' : ''}>
+            <div className={callState.phase !== 'connected' ? 'animate-pulse rounded-[36px] ring-4 ring-brand-400/50 ring-offset-8 ring-offset-transparent' : ''}>
               <Avatar
                 name={title}
-                color={callState.peer?.avatarColor || '#0D6E6E'}
+                color={callState.peer?.avatarColor || '#C2410C'}
                 size={120}
                 icon={callState.isGroup ? <Users className="h-12 w-12" /> : null}
               />
             </div>
             <h2 className="mt-6 text-2xl font-extrabold tracking-tight">{title}</h2>
-            <p className="mt-1.5 text-sm text-teal-200/80 tabular-nums">{subtitle}</p>
+            <p className="mt-1.5 text-sm text-amber-200/80 tabular-nums">{subtitle}</p>
           </div>
         )}
 
@@ -142,7 +142,7 @@ export function CallOverlay() {
           </button>
           <button
             onClick={toggleScreenShare}
-            className={`flex h-12 w-12 items-center justify-center rounded-full transition ${callState.screenSharing ? 'bg-teal-400 text-slate-900' : 'bg-white/15 hover:bg-white/25'}`}
+            className={`flex h-12 w-12 items-center justify-center rounded-full transition ${callState.screenSharing ? 'bg-brand-400 text-slate-900' : 'bg-white/15 hover:bg-white/25'}`}
             title="Share Screen"
           >
             <MonitorUp className="h-5 w-5" />

@@ -1,14 +1,26 @@
 import React from 'react';
 import { getInitials } from '../../utils/format.js';
 
-export function Avatar({ name = '?', color = '#0D6E6E', url = null, size = 40, online = false, ring = null, icon = null }) {
-  const style = { width: size, height: size, backgroundColor: color, fontSize: Math.max(11, Math.round(size * 0.36)) };
+export function Avatar({ name = '?', color = '#C2410C', url = null, size = 40, online = false, ring = null, icon = null }) {
+  // Architectural rounded squircle geometry (distinct from classic round bubbles on WhatsApp/Telegram)
+  const radius = Math.max(10, Math.round(size * 0.30));
+  const style = {
+    width: size,
+    height: size,
+    backgroundColor: color,
+    borderRadius: radius,
+    fontSize: Math.max(11, Math.round(size * 0.34)),
+  };
+
   return (
     <div className="relative inline-flex shrink-0 select-none" style={{ width: size, height: size }}>
       <div
-        className={`flex h-full w-full items-center justify-center rounded-full font-semibold text-white overflow-hidden ${
-          ring === 'unread' ? 'ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-[#131A22]' :
-          ring === 'muted' ? 'ring-2 ring-slate-300 dark:ring-slate-600 ring-offset-2 ring-offset-white dark:ring-offset-[#131A22]' : ''
+        className={`flex h-full w-full items-center justify-center overflow-hidden font-semibold tracking-wide text-white shadow-sm ${
+          ring === 'unread'
+            ? 'ring-2 ring-brand-600 ring-offset-2 ring-offset-[#FCF9F4] dark:ring-brand-400 dark:ring-offset-[#181614]'
+            : ring === 'muted'
+              ? 'ring-2 ring-stone-300 ring-offset-2 ring-offset-[#FCF9F4] dark:ring-stone-700 dark:ring-offset-[#181614]'
+              : ''
         }`}
         style={style}
       >
@@ -17,13 +29,13 @@ export function Avatar({ name = '?', color = '#0D6E6E', url = null, size = 40, o
         ) : icon ? (
           icon
         ) : (
-          <span>{getInitials(name)}</span>
+          <span className="font-display">{getInitials(name)}</span>
         )}
       </div>
       {online && (
         <span
-          className="absolute bottom-0 right-0 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#131A22]"
-          style={{ width: Math.max(9, Math.round(size * 0.24)), height: Math.max(9, Math.round(size * 0.24)) }}
+          className="absolute -bottom-0.5 -right-0.5 rounded-[5px] bg-emerald-500 ring-2 ring-[#FCF9F4] dark:ring-[#181614]"
+          style={{ width: Math.max(9, Math.round(size * 0.22)), height: Math.max(9, Math.round(size * 0.22)) }}
         />
       )}
     </div>

@@ -8,12 +8,12 @@
   #root {
     height: 100%;
     overflow: hidden;
-    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(100, 116, 139, 0.25) transparent;
+    scrollbar-color: rgba(120, 113, 108, 0.28) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -21,7 +21,7 @@
     height: 6px;
   }
   *::-webkit-scrollbar-thumb {
-    background-color: rgba(100, 116, 139, 0.28);
+    background-color: rgba(120, 113, 108, 0.28);
     border-radius: 9999px;
   }
   *::-webkit-scrollbar-track {
@@ -29,32 +29,75 @@
   }
 }
 
-/* Subtle architectural dot grid for chat canvas */
-.chat-canvas-bg {
-  background-color: #f3f1eb;
-  background-image: radial-gradient(rgba(13, 110, 110, 0.075) 1px, transparent 1px);
-  background-size: 22px 22px;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.dark .chat-canvas-bg {
-  background-color: #0e141b;
-  background-image: radial-gradient(rgba(45, 212, 191, 0.065) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Warm ruled studio paper canvas for the Dialogue Stream (zero bubble wallpaper!) */
+.dialogue-paper {
+  background-color: #fbf7f0;
+  background-image:
+    linear-gradient(to bottom, rgba(194, 65, 12, 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse at 100% 0%, rgba(194, 65, 12, 0.045), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgba(55, 48, 163, 0.04), transparent 45%);
+  background-size: 100% 36px, 100% 100%, 100% 100%;
+}
+
+.dark .dialogue-paper {
+  background-color: #151311;
+  background-image:
+    linear-gradient(to bottom, rgba(251, 146, 60, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse at 100% 0%, rgba(194, 65, 12, 0.08), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(79, 70, 229, 0.07), transparent 48%);
+  background-size: 100% 36px, 100% 100%, 100% 100%;
+}
+
+/* Subtle desk surface texture for outer studio shell */
+.studio-desk {
+  background-color: #f0e8da;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(217, 83, 30, 0.065), transparent 36%),
+    radial-gradient(circle at 88% 92%, rgba(55, 48, 163, 0.055), transparent 40%);
+}
+
+.dark .studio-desk {
+  background-color: #0d0c0b;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(194, 65, 12, 0.11), transparent 36%),
+    radial-gradient(circle at 88% 92%, rgba(79, 70, 229, 0.09), transparent 40%);
+}
+
+/* Editorial card hover */
+.folio-card {
+  border-radius: 26px;
+  border: 1px solid rgba(214, 202, 184, 0.72);
+  background-color: #fcf9f4;
+  box-shadow: 0 2px 8px rgba(29, 25, 22, 0.04), 0 12px 32px -12px rgba(29, 25, 22, 0.09);
+}
+
+.dark .folio-card {
+  border-color: rgba(48, 43, 38, 0.9);
+  background-color: #181614;
+  box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.45);
 }
 
 @keyframes msgIn {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .animate-msg-in {
-  animation: msgIn 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: msgIn 190ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes pulseDot {

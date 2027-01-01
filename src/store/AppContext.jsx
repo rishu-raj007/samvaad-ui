@@ -15,7 +15,7 @@ export function AppProvider({ children }) {
   const [user, setUser] = useState(null);
   const [sessionId, setSessionId] = useState(null);
   const [booting, setBooting] = useState(true);
-  const [theme, setTheme] = useState(() => localStorage.getItem('aajkal_theme') || 'light');
+  const [theme, setTheme] = useState(() => localStorage.getItem('samvaad_theme') || 'light');
 
   // Navigation: 'chats' | 'calls' | 'updates' | 'communities' | 'settings'
   const [activeTab, setActiveTab] = useState('chats');
@@ -66,7 +66,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('aajkal_theme', theme);
+    localStorage.setItem('samvaad_theme', theme);
   }, [theme]);
 
   const toast = useCallback((message, tone = 'info') => {

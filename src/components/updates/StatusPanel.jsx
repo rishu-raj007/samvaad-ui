@@ -18,7 +18,7 @@ import { Avatar } from '../common/Avatar.jsx';
 import { formatRelativeTime } from '../../utils/format.js';
 import { QUICK_REACTIONS } from '../../utils/stickers.js';
 
-const BG_THEMES = ['#0D6E6E', '#1E3A8A', '#6D28D9', '#B45309', '#BE123C', '#0F172A'];
+const BG_THEMES = ['#C2410C', '#3730A3', '#7C2D12', '#B45309', '#9F1239', '#1C1917'];
 
 export function StatusPanel() {
   const { user, statuses, contacts, refreshStatuses, sendMessage, toast } = useApp();
@@ -141,7 +141,7 @@ export function StatusPanel() {
         {/* Left Status List */}
         <div className="space-y-5 lg:col-span-7">
           {/* My Status */}
-          <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+          <div className="flex items-center justify-between rounded-2xl border border-paper-line/80 bg-white p-4 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
             <button
               onClick={() => (statuses.myStatuses?.length ? openViewer(null, true) : setComposerOpen(true))}
               className="flex flex-1 items-center gap-3 text-left"
@@ -153,7 +153,7 @@ export function StatusPanel() {
                   size={48}
                   ring={statuses.myStatuses?.length ? 'unread' : null}
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-white ring-2 ring-white dark:ring-[#131A22]">
+                <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-white ring-2 ring-white dark:ring-[#1C1916]">
                   <Plus className="h-3 w-3" />
                 </span>
               </div>
@@ -169,7 +169,7 @@ export function StatusPanel() {
             <div className="flex gap-1.5">
               <button
                 onClick={() => { setMode('text'); setComposerOpen(true); }}
-                className="rounded-xl bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100 dark:bg-teal-950/60 dark:text-teal-300"
+                className="rounded-xl bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100 dark:bg-brand-600/20 dark:text-brand-300"
               >
                 <Type className="inline h-3.5 w-3.5 mr-1" /> Post
               </button>
@@ -182,7 +182,7 @@ export function StatusPanel() {
               Recent Updates ({statuses.recent?.length || 0})
             </h3>
             {(!statuses.recent || statuses.recent.length === 0) ? (
-              <p className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-400 dark:border-slate-800">
+              <p className="rounded-2xl border border-dashed border-paper-line p-6 text-center text-xs text-slate-400 dark:border-paper-darkLine">
                 All caught up! No unviewed status updates.
               </p>
             ) : (
@@ -191,7 +191,7 @@ export function StatusPanel() {
                   <div
                     key={g.user._id}
                     onClick={() => openViewer(g)}
-                    className="flex cursor-pointer items-center justify-between rounded-2xl border border-slate-200/70 bg-white p-3 transition hover:border-brand-500/40 dark:border-slate-800 dark:bg-[#131A22]"
+                    className="flex cursor-pointer items-center justify-between rounded-2xl border border-paper-line/70 bg-white p-3 transition hover:border-brand-500/40 dark:border-paper-darkLine dark:bg-[#1C1916]"
                   >
                     <div className="flex items-center gap-3">
                       <Avatar name={g.user.name} color={g.user.avatarColor} size={46} ring="unread" />
@@ -222,7 +222,7 @@ export function StatusPanel() {
                   <div
                     key={g.user._id}
                     onClick={() => openViewer(g)}
-                    className="flex cursor-pointer items-center justify-between rounded-2xl bg-white/80 p-3 opacity-85 transition hover:opacity-100 dark:bg-[#131A22]"
+                    className="flex cursor-pointer items-center justify-between rounded-2xl bg-white/80 p-3 opacity-85 transition hover:opacity-100 dark:bg-[#1C1916]"
                   >
                     <div className="flex items-center gap-3">
                       <Avatar name={g.user.name} color={g.user.avatarColor} size={44} ring="muted" />
@@ -260,7 +260,7 @@ export function StatusPanel() {
                     <div
                       key={g.user._id}
                       onClick={() => openViewer(g)}
-                      className="flex cursor-pointer items-center justify-between rounded-2xl bg-white/60 p-3 opacity-70 hover:opacity-100 dark:bg-[#131A22]"
+                      className="flex cursor-pointer items-center justify-between rounded-2xl bg-white/60 p-3 opacity-70 hover:opacity-100 dark:bg-[#1C1916]"
                     >
                       <div className="flex items-center gap-3">
                         <Avatar name={g.user.name} color={g.user.avatarColor} size={42} />
@@ -271,7 +271,7 @@ export function StatusPanel() {
                       </div>
                       <button
                         onClick={(e) => toggleMute(g.user._id, e)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                        className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-200 dark:bg-paper-darkSoft dark:text-slate-300"
                       >
                         <Bell className="h-3 w-3" /> Unmute
                       </button>
@@ -285,19 +285,19 @@ export function StatusPanel() {
 
         {/* Right Info Card */}
         <div className="lg:col-span-5">
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+          <div className="rounded-3xl border border-paper-line/80 bg-white p-6 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
             <h3 className="text-sm font-bold">Ephemeral & Private</h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               Status updates automatically disappear after 24 hours. Unlike public social media feeds, only the contacts or custom audience you select can see them.
             </p>
             <div className="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-paper-darkSoft/60">
                 <span>Default Visibility</span>
-                <span className="font-semibold capitalize text-brand-700 dark:text-teal-300">
+                <span className="font-semibold capitalize text-brand-700 dark:text-brand-300">
                   {(user?.privacy?.statusVisibilityDefault || 'contacts').replace(/_/g, ' ')}
                 </span>
               </div>
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-paper-darkSoft/60">
                 <span>Auto-Expiration</span>
                 <span className="font-semibold">24 hours</span>
               </div>
@@ -309,7 +309,7 @@ export function StatusPanel() {
       {/* Create Status Modal */}
       {composerOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" onClick={() => setComposerOpen(false)}>
-          <form onSubmit={publishStatus} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-elevated dark:bg-[#141B23]">
+          <form onSubmit={publishStatus} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-elevated dark:bg-[#1C1916]">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold">New Status Update</h3>
               <button type="button" onClick={() => setComposerOpen(false)} className="rounded-full p-1 text-slate-400 hover:bg-slate-100"><X className="h-5 w-5" /></button>
@@ -317,10 +317,10 @@ export function StatusPanel() {
 
             <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden" onChange={handleUpload} />
             <div className="flex gap-2">
-              <button type="button" onClick={() => { setMode('text'); setMediaUrl(null); }} className={`flex-1 rounded-xl py-2 text-xs font-semibold ${mode === 'text' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800'}`}>
+              <button type="button" onClick={() => { setMode('text'); setMediaUrl(null); }} className={`flex-1 rounded-xl py-2 text-xs font-semibold ${mode === 'text' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-paper-darkSoft'}`}>
                 <Type className="inline h-3.5 w-3.5 mr-1" /> Text
               </button>
-              <button type="button" onClick={() => fileRef.current?.click()} className={`flex-1 rounded-xl py-2 text-xs font-semibold ${mode !== 'text' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800'}`}>
+              <button type="button" onClick={() => fileRef.current?.click()} className={`flex-1 rounded-xl py-2 text-xs font-semibold ${mode !== 'text' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-paper-darkSoft'}`}>
                 <Image className="inline h-3.5 w-3.5 mr-1" /> Photo / Video
               </button>
             </div>
@@ -358,7 +358,7 @@ export function StatusPanel() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Add a caption (optional)…"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+                  className="w-full rounded-xl border border-paper-line px-3.5 py-2 text-xs outline-none dark:border-paper-darkLine dark:bg-paper-darkSoft"
                 />
               </div>
             )}
@@ -368,7 +368,7 @@ export function StatusPanel() {
               <select
                 value={visibility}
                 onChange={(e) => setVisibility(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none dark:border-slate-700 dark:bg-slate-900"
+                className="w-full rounded-xl border border-paper-line bg-slate-50 px-3 py-2 text-xs outline-none dark:border-paper-darkLine dark:bg-paper-darkSoft"
               >
                 <option value="everyone">Everyone</option>
                 <option value="contacts">My contacts only</option>
@@ -377,7 +377,7 @@ export function StatusPanel() {
               </select>
 
               {(visibility === 'contacts_except' || visibility === 'only_share_with') && (
-                <div className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-xl border border-slate-200 p-2 dark:border-slate-800">
+                <div className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-xl border border-paper-line p-2 dark:border-paper-darkLine">
                   {contacts.map((c) => {
                     const list = visibility === 'contacts_except' ? exceptIds : onlyIds;
                     const setter = visibility === 'contacts_except' ? setExceptIds : setOnlyIds;
@@ -388,7 +388,7 @@ export function StatusPanel() {
                           type="checkbox"
                           checked={list.includes(c.contactUserId)}
                           onChange={() => setter((arr) => (arr.includes(c.contactUserId) ? arr.filter((x) => x !== c.contactUserId) : [...arr, c.contactUserId]))}
-                          className="accent-[#0D6E6E]"
+                          className="accent-[#C2410C]"
                         />
                       </label>
                     );
@@ -466,7 +466,7 @@ export function StatusPanel() {
             {viewer.isMine ? (
               <div className="rounded-2xl bg-white/10 p-3 text-xs">
                 <div className="flex items-center gap-1.5 font-semibold">
-                  <Eye className="h-4 w-4 text-teal-300" /> {currItem.viewCount || 0} view{(currItem.viewCount || 0) === 1 ? '' : 's'}
+                  <Eye className="h-4 w-4 text-brand-300" /> {currItem.viewCount || 0} view{(currItem.viewCount || 0) === 1 ? '' : 's'}
                 </div>
                 {currItem.views?.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -492,7 +492,7 @@ export function StatusPanel() {
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     placeholder="Reply privately to this status…"
-                    className="flex-1 rounded-full bg-white/15 px-4 py-2 text-xs text-white placeholder:text-white/60 outline-none ring-1 ring-white/20 focus:ring-teal-400"
+                    className="flex-1 rounded-full bg-white/15 px-4 py-2 text-xs text-white placeholder:text-white/60 outline-none ring-1 ring-white/20 focus:ring-brand-400"
                   />
                   <button type="submit" className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white">
                     <Send className="h-4 w-4" />

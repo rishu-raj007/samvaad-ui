@@ -28,19 +28,19 @@ export function CallsView() {
   const groups = conversations.filter((c) => c.type === 'group');
 
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden bg-[#FAF9F6] pb-16 dark:bg-[#0E141B] md:pb-0">
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-5 dark:border-slate-800 dark:bg-[#131A22]">
+    <div className="folio-card flex h-full min-w-0 flex-1 flex-col overflow-hidden rounded-none pb-20 md:rounded-[28px] md:pb-0">
+      <header className="flex h-[68px] shrink-0 items-center justify-between border-b border-paper-line bg-[#FCF9F4] px-6 dark:border-paper-darkLine dark:bg-[#181614]">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight">Calls</h1>
-          <p className="text-[11px] text-slate-400">WebRTC audio & video with Socket.IO signaling</p>
+          <h1 className="font-display text-2xl font-semibold tracking-tight">Calls</h1>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400">WebRTC Audio & Video Studio</p>
         </div>
-        <div className="inline-flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+        <div className="inline-flex rounded-2xl bg-paper-soft p-1 dark:bg-paper-darkSoft">
           {['all', 'missed'].map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`rounded-lg px-3.5 py-1 text-xs font-semibold capitalize ${
-                filter === f ? 'bg-white text-slate-900 shadow-sm dark:bg-[#1E2733] dark:text-white' : 'text-slate-500'
+              className={`rounded-xl px-3.5 py-1 text-xs font-semibold capitalize transition ${
+                filter === f ? 'bg-[#1D1916] text-[#FCF9F4] shadow-soft dark:bg-brand-600 dark:text-white' : 'text-stone-500'
               }`}
             >
               {f}
@@ -54,7 +54,7 @@ export function CallsView() {
         <div className="space-y-2.5 lg:col-span-7">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recent Call History</div>
           {visible.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 p-10 text-center text-xs text-slate-400 dark:border-slate-800">
+            <div className="rounded-2xl border border-dashed border-paper-line p-10 text-center text-xs text-slate-400 dark:border-paper-darkLine">
               No {filter === 'missed' ? 'missed ' : ''}calls logged yet.
             </div>
           ) : (
@@ -63,12 +63,12 @@ export function CallsView() {
               return (
                 <div
                   key={call._id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-soft dark:border-slate-800 dark:bg-[#131A22]"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-paper-line/70 bg-white p-3.5 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Avatar
                       name={call.displayTitle}
-                      color={peer?.avatarColor || '#0D6E6E'}
+                      color={peer?.avatarColor || '#C2410C'}
                       size={42}
                       icon={call.isGroup ? <Users className="h-4 w-4" /> : null}
                     />
@@ -103,7 +103,7 @@ export function CallsView() {
                           ? startCall({ peer, callType: 'audio', conversationId: call.conversationId })
                           : toast('Open a group to start a group call', 'info')
                       }
-                      className="rounded-xl p-2 text-brand-600 hover:bg-brand-50 dark:text-teal-300 dark:hover:bg-teal-950/50"
+                      className="rounded-xl p-2 text-brand-600 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-brand-600/20"
                       title="Call back (audio)"
                     >
                       <Phone className="h-4 w-4" />
@@ -114,7 +114,7 @@ export function CallsView() {
                           ? startCall({ peer, callType: 'video', conversationId: call.conversationId })
                           : toast('Open a group to start a group call', 'info')
                       }
-                      className="rounded-xl p-2 text-brand-600 hover:bg-brand-50 dark:text-teal-300 dark:hover:bg-teal-950/50"
+                      className="rounded-xl p-2 text-brand-600 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-brand-600/20"
                       title="Call back (video)"
                     >
                       <Video className="h-4 w-4" />
@@ -128,7 +128,7 @@ export function CallsView() {
 
         {/* Quick Dial & SFU Group Calls */}
         <div className="space-y-5 lg:col-span-5">
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+          <div className="rounded-3xl border border-paper-line/80 bg-white p-5 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
             <h3 className="text-sm font-bold">Start a Call</h3>
             <div className="mt-3 space-y-2">
               {contacts.map((c) => (
@@ -141,10 +141,10 @@ export function CallsView() {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={() => startCall({ peer: c.user, callType: 'audio' })} className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50 dark:text-teal-300">
+                    <button onClick={() => startCall({ peer: c.user, callType: 'audio' })} className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50 dark:text-brand-300">
                       <Phone className="h-4 w-4" />
                     </button>
-                    <button onClick={() => startCall({ peer: c.user, callType: 'video' })} className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50 dark:text-teal-300">
+                    <button onClick={() => startCall({ peer: c.user, callType: 'video' })} className="rounded-lg p-1.5 text-brand-600 hover:bg-brand-50 dark:text-brand-300">
                       <Video className="h-4 w-4" />
                     </button>
                   </div>
@@ -154,10 +154,10 @@ export function CallsView() {
           </div>
 
           {/* Group Calling SFU Status */}
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+          <div className="rounded-3xl border border-paper-line/80 bg-white p-5 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-sm font-bold"><Radio className="h-4 w-4 text-brand-600" /> Group SFU Calls</h3>
-              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-teal-900/40 dark:text-teal-300">
+              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-brand-600/20 dark:text-brand-300">
                 {sfuInfo?.configured ? 'LiveKit Active' : 'Mesh Ready'}
               </span>
             </div>
@@ -170,10 +170,10 @@ export function CallsView() {
                   <button
                     key={g._id}
                     onClick={() => startCall({ peer: null, isGroup: true, callType: 'video', conversationId: g._id, targetUserIds: g.participants })}
-                    className="flex w-full items-center justify-between rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                    className="flex w-full items-center justify-between rounded-xl border border-paper-line px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-paper-darkLine dark:hover:bg-slate-800"
                   >
                     <span>{g.title}</span>
-                    <span className="text-brand-600 dark:text-teal-300">Launch Room</span>
+                    <span className="text-brand-600 dark:text-brand-300">Launch Room</span>
                   </button>
                 ))}
               </div>

@@ -83,10 +83,10 @@ export function ChatInfoDrawer({ conversation }) {
   };
 
   return (
-    <aside className="hidden h-full w-80 shrink-0 flex-col overflow-y-auto border-l border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#131A22] xl:flex">
-      <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-4 dark:border-slate-800">
-        <h3 className="text-sm font-bold">Chat Details</h3>
-        <button onClick={() => setInfoOpen(false)} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+    <aside className="folio-card hidden h-full w-80 shrink-0 flex-col overflow-y-auto rounded-[28px] xl:flex">
+      <div className="flex h-[68px] items-center justify-between border-b border-paper-line px-5 dark:border-paper-darkLine">
+        <h3 className="font-display text-lg font-semibold">Dialogue Details</h3>
+        <button onClick={() => setInfoOpen(false)} className="rounded-xl p-1 text-stone-400 hover:bg-paper-soft dark:hover:bg-paper-darkSoft">
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -107,21 +107,21 @@ export function ChatInfoDrawer({ conversation }) {
         {!isSelf && (
           <button
             onClick={openQr}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-paper-line px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:border-paper-darkLine dark:hover:bg-slate-800"
           >
             <QrCode className="h-3.5 w-3.5" /> Invite Link & QR
           </button>
         )}
       </div>
 
-      <div className="space-y-2 border-t border-slate-100 px-4 py-4 dark:border-slate-800">
+      <div className="space-y-2 border-t border-slate-100 px-4 py-4 dark:border-paper-darkLine">
         <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Chat Controls</div>
-        <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5 text-xs dark:bg-slate-900/60">
+        <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5 text-xs dark:bg-paper-darkSoft/60">
           <span className="flex items-center gap-2 font-medium"><Clock className="h-4 w-4 text-amber-500" /> Disappearing messages</span>
           <select
             value={conversation.disappearingTimerSec || 0}
             onChange={(e) => updateTimer(e.target.value)}
-            className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold outline-none dark:border-slate-700 dark:bg-slate-800"
+            className="rounded-lg border border-paper-line bg-white px-2 py-1 text-[11px] font-semibold outline-none dark:border-paper-darkLine dark:bg-paper-darkSoft"
           >
             <option value={0}>Off</option>
             <option value={30}>30 sec (demo)</option>
@@ -136,7 +136,7 @@ export function ChatInfoDrawer({ conversation }) {
           className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800/60"
         >
           <span className="flex items-center gap-2"><Pin className="h-4 w-4 text-slate-500" /> Pin chat</span>
-          <span className="text-[11px] font-semibold text-brand-600 dark:text-teal-300">{conversation.prefs?.pinned ? 'On' : 'Off'}</span>
+          <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300">{conversation.prefs?.pinned ? 'On' : 'Off'}</span>
         </button>
 
         <button
@@ -144,7 +144,7 @@ export function ChatInfoDrawer({ conversation }) {
           className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800/60"
         >
           <span className="flex items-center gap-2"><BellOff className="h-4 w-4 text-slate-500" /> Mute notifications</span>
-          <span className="text-[11px] font-semibold text-brand-600 dark:text-teal-300">{conversation.prefs?.muted ? 'Muted' : 'Active'}</span>
+          <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300">{conversation.prefs?.muted ? 'Muted' : 'Active'}</span>
         </button>
 
         <button
@@ -152,7 +152,7 @@ export function ChatInfoDrawer({ conversation }) {
           className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800/60"
         >
           <span className="flex items-center gap-2"><Archive className="h-4 w-4 text-slate-500" /> Archive chat</span>
-          <span className="text-[11px] font-semibold text-brand-600 dark:text-teal-300">{conversation.prefs?.archived ? 'Archived' : 'No'}</span>
+          <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300">{conversation.prefs?.archived ? 'Archived' : 'No'}</span>
         </button>
 
         <button
@@ -160,13 +160,13 @@ export function ChatInfoDrawer({ conversation }) {
           className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs hover:bg-slate-50 dark:hover:bg-slate-800/60"
         >
           <span className="flex items-center gap-2"><Lock className="h-4 w-4 text-slate-500" /> Lock chat with PIN</span>
-          <span className="text-[11px] font-semibold text-brand-600 dark:text-teal-300">{conversation.prefs?.locked ? 'Locked' : 'Off'}</span>
+          <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300">{conversation.prefs?.locked ? 'Locked' : 'Off'}</span>
         </button>
       </div>
 
       {/* Group Members & Roles */}
       {isGroup && (
-        <div className="border-t border-slate-100 px-4 py-4 dark:border-slate-800">
+        <div className="border-t border-slate-100 px-4 py-4 dark:border-paper-darkLine">
           <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             Members ({conversation.participantsInfo?.length || 0})
           </div>
@@ -188,9 +188,9 @@ export function ChatInfoDrawer({ conversation }) {
                   </div>
                   <div className="flex items-center gap-1">
                     <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      role === 'Admin' ? 'bg-brand-50 text-brand-700 dark:bg-teal-900/50 dark:text-teal-300' :
+                      role === 'Admin' ? 'bg-brand-50 text-brand-700 dark:bg-brand-600/20 dark:text-brand-300' :
                       role === 'Mod' ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300' :
-                      'bg-slate-100 text-slate-500 dark:bg-slate-800'
+                      'bg-slate-100 text-slate-500 dark:bg-paper-darkSoft'
                     }`}>
                       {role}
                     </span>
@@ -213,7 +213,7 @@ export function ChatInfoDrawer({ conversation }) {
 
       {/* Privacy & Safety */}
       {!isGroup && !isSelf && peer && (
-        <div className="mt-auto space-y-1.5 border-t border-slate-100 px-4 py-4 dark:border-slate-800">
+        <div className="mt-auto space-y-1.5 border-t border-slate-100 px-4 py-4 dark:border-paper-darkLine">
           <button
             onClick={toggleBlock}
             className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"

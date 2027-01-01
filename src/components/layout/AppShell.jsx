@@ -15,9 +15,9 @@ export function AppShell() {
   const { activeTab } = useApp();
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-[#F5F4EF] dark:bg-[#0C1116]">
+    <div className="studio-desk flex h-full w-full flex-col overflow-hidden">
       <NavRail />
-      <main className="flex h-full min-w-0 flex-1 overflow-hidden">
+      <main className="flex min-h-0 flex-1 overflow-hidden p-0 md:gap-3 md:p-3">
         {activeTab === 'chats' && <ChatsView />}
         {activeTab === 'calls' && <CallsView />}
         {activeTab === 'updates' && <UpdatesView />}

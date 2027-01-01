@@ -24,7 +24,7 @@ function ToggleRow({ label, hint, checked, onChange }) {
         <div className="text-xs font-semibold">{label}</div>
         {hint && <div className="text-[11px] text-slate-500 dark:text-slate-400">{hint}</div>}
       </div>
-      <input type="checkbox" checked={Boolean(checked)} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-[#0D6E6E]" />
+      <input type="checkbox" checked={Boolean(checked)} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-[#C2410C]" />
     </label>
   );
 }
@@ -39,7 +39,7 @@ function SelectRow({ label, hint, value, options, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold outline-none dark:border-slate-700 dark:bg-slate-900"
+        className="rounded-lg border border-paper-line bg-slate-50 px-2.5 py-1.5 text-xs font-semibold outline-none dark:border-paper-darkLine dark:bg-paper-darkSoft"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>
@@ -117,7 +117,7 @@ export function SettingsView() {
     setQrModal({
       badge: 'Multi-Device Pairing',
       title: 'Link a New Device',
-      subtitle: 'Scan from another Aaj-Kal client (expires in 5 minutes)',
+      subtitle: 'Scan from another Samvaad client (expires in 5 minutes)',
       value: res.qrPayload,
       link: res.qrPayload,
     });
@@ -150,11 +150,11 @@ export function SettingsView() {
   const p = user?.privacy || {};
 
   return (
-    <div className="flex h-full min-w-0 flex-1 overflow-hidden bg-[#FAF9F6] pb-16 dark:bg-[#0E141B] md:pb-0">
+    <div className="flex h-full min-w-0 flex-1 overflow-hidden pb-20 md:gap-3 md:pb-0">
       {/* Left Navigation */}
-      <aside className="hidden h-full w-72 shrink-0 flex-col border-r border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-[#131A22] md:flex">
-        <h1 className="px-2 text-xl font-extrabold tracking-tight">Settings</h1>
-        <p className="mb-4 px-2 text-[11px] text-slate-400">Privacy, security & linked devices</p>
+      <aside className="folio-card hidden h-full w-72 shrink-0 flex-col rounded-[28px] p-5 md:flex">
+        <h1 className="px-2 font-display text-2xl font-semibold tracking-tight">Settings</h1>
+        <p className="mb-4 px-2 font-mono text-[10px] uppercase tracking-[0.14em] text-stone-400">Privacy & Linked Devices</p>
 
         <div className="space-y-1">
           {[
@@ -168,7 +168,7 @@ export function SettingsView() {
               onClick={() => setSection(item.id)}
               className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition ${
                 section === item.id
-                  ? 'bg-brand-50 text-brand-700 dark:bg-teal-950/50 dark:text-teal-300'
+                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-600/15 dark:text-brand-300'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
@@ -178,7 +178,7 @@ export function SettingsView() {
           ))}
         </div>
 
-        <div className="mt-auto space-y-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+        <div className="mt-auto space-y-2 border-t border-slate-100 pt-4 dark:border-paper-darkLine">
           <button
             onClick={toggleTheme}
             className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
@@ -199,7 +199,7 @@ export function SettingsView() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto p-5 md:p-8">
+      <main className="folio-card flex-1 overflow-y-auto rounded-none p-5 md:rounded-[28px] md:p-8">
         <div className="mx-auto max-w-2xl space-y-6">
           {/* Mobile section switcher */}
           <div className="flex gap-1.5 overflow-x-auto md:hidden">
@@ -213,7 +213,7 @@ export function SettingsView() {
                 key={t.id}
                 onClick={() => setSection(t.id)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
-                  section === t.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                  section === t.id ? 'bg-brand-600 text-white' : 'bg-white text-slate-600 dark:bg-paper-darkSoft dark:text-slate-300'
                 }`}
               >
                 {t.label}
@@ -223,7 +223,7 @@ export function SettingsView() {
 
           {section === 'privacy' && (
             <>
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+              <div className="rounded-3xl border border-paper-line/80 bg-white p-6 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
                 <h2 className="text-base font-bold">Discovery & Identity Privacy</h2>
                 <p className="mb-3 text-xs text-slate-500">Control how people find and reach you — no friend requests needed.</p>
                 <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -257,7 +257,7 @@ export function SettingsView() {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+              <div className="rounded-3xl border border-paper-line/80 bg-white p-6 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
                 <h2 className="text-base font-bold">Spam Protection & Visibility</h2>
                 <div className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
                   <ToggleRow
@@ -316,7 +316,7 @@ export function SettingsView() {
                 </div>
               </div>
 
-              <form onSubmit={savePin} className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+              <form onSubmit={savePin} className="rounded-3xl border border-paper-line/80 bg-white p-6 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
                 <h2 className="flex items-center gap-2 text-base font-bold"><Lock className="h-4 w-4 text-brand-600" /> Locked Chats Passcode</h2>
                 <p className="mt-1 text-xs text-slate-500">{p.hasChatLockPin ? 'A PIN is currently active.' : 'No PIN set yet.'} Set a 4–8 digit PIN.</p>
                 <div className="mt-3 flex gap-2">
@@ -326,7 +326,7 @@ export function SettingsView() {
                     value={newPin}
                     onChange={(e) => setNewPin(e.target.value)}
                     placeholder="New PIN (4–8 digits)"
-                    className="flex-1 rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900"
+                    className="flex-1 rounded-xl border border-paper-line px-3.5 py-2 text-sm outline-none focus:border-brand-500 dark:border-paper-darkLine dark:bg-paper-darkSoft"
                   />
                   <button type="submit" className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-700">
                     Save PIN
@@ -337,7 +337,7 @@ export function SettingsView() {
           )}
 
           {section === 'profile' && (
-            <form onSubmit={saveProfile} className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+            <form onSubmit={saveProfile} className="space-y-4 rounded-3xl border border-paper-line/80 bg-white p-6 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Avatar name={user?.name} color={user?.avatarColor} size={56} />
@@ -349,29 +349,29 @@ export function SettingsView() {
                 <button
                   type="button"
                   onClick={openMyInviteQr}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-paper-line px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-paper-darkLine dark:hover:bg-slate-800"
                 >
                   <QrCode className="h-4 w-4" /> QR & Invite Link
                 </button>
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Display Name</label>
-                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl border border-paper-line px-3.5 py-2.5 text-sm dark:border-paper-darkLine dark:bg-paper-darkSoft" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Unique Username</label>
-                <input value={username} onChange={(e) => setUsername(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input value={username} onChange={(e) => setUsername(e.target.value)} className="w-full rounded-xl border border-paper-line px-3.5 py-2.5 text-sm dark:border-paper-darkLine dark:bg-paper-darkSoft" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">About</label>
-                <input value={about} onChange={(e) => setAbout(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-900" />
+                <input value={about} onChange={(e) => setAbout(e.target.value)} className="w-full rounded-xl border border-paper-line px-3.5 py-2.5 text-sm dark:border-paper-darkLine dark:bg-paper-darkSoft" />
               </div>
               <button type="submit" className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">Save Changes</button>
             </form>
           )}
 
           {section === 'devices' && (
-            <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+            <div className="space-y-4 rounded-3xl border border-paper-line/80 bg-white p-6 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-bold">Active Sessions & Linked Devices</h2>
@@ -395,9 +395,9 @@ export function SettingsView() {
 
               <div className="space-y-2">
                 {sessions.map((s) => (
-                  <div key={s._id} className="flex items-center justify-between rounded-2xl border border-slate-200/80 p-3.5 dark:border-slate-800">
+                  <div key={s._id} className="flex items-center justify-between rounded-2xl border border-paper-line/80 p-3.5 dark:border-paper-darkLine">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-paper-darkSoft dark:text-slate-300">
                         {s.deviceType === 'mobile' ? <Smartphone className="h-5 w-5" /> : <Laptop className="h-5 w-5" />}
                       </div>
                       <div>
@@ -428,7 +428,7 @@ export function SettingsView() {
           )}
 
           {section === 'blocked' && (
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-[#131A22]">
+            <div className="rounded-3xl border border-paper-line/80 bg-white p-6 shadow-soft dark:border-paper-darkLine dark:bg-[#1C1916]">
               <h2 className="text-base font-bold">Blocked Users</h2>
               <p className="mb-4 text-xs text-slate-500">Blocked users cannot message you, call you, or view your status.</p>
               {blocked.length === 0 ? (
@@ -436,7 +436,7 @@ export function SettingsView() {
               ) : (
                 <div className="space-y-2">
                   {blocked.map((b) => (
-                    <div key={b._id} className="flex items-center justify-between rounded-xl border border-slate-200 p-3 text-xs dark:border-slate-800">
+                    <div key={b._id} className="flex items-center justify-between rounded-xl border border-paper-line p-3 text-xs dark:border-paper-darkLine">
                       <div className="flex items-center gap-2.5">
                         <Avatar name={b.name} color={b.avatarColor} size={34} />
                         <div>
@@ -444,7 +444,7 @@ export function SettingsView() {
                           <div className="text-[11px] text-slate-400">@{b.username}</div>
                         </div>
                       </div>
-                      <button onClick={() => unblock(b._id)} className="rounded-lg bg-slate-100 px-3 py-1.5 font-semibold hover:bg-slate-200 dark:bg-slate-800">
+                      <button onClick={() => unblock(b._id)} className="rounded-lg bg-slate-100 px-3 py-1.5 font-semibold hover:bg-slate-200 dark:bg-paper-darkSoft">
                         Unblock
                       </button>
                     </div>
@@ -457,7 +457,7 @@ export function SettingsView() {
           {/* Mobile Sign Out */}
           <button
             onClick={logout}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-white py-3 text-xs font-semibold text-rose-600 md:hidden dark:border-rose-900/50 dark:bg-[#131A22]"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-white py-3 text-xs font-semibold text-rose-600 md:hidden dark:border-rose-900/50 dark:bg-[#1C1916]"
           >
             <LogOut className="h-4 w-4" /> Sign Out
           </button>

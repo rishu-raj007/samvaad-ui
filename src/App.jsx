@@ -9,9 +9,9 @@ function Root() {
 
   if (booting) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[#F5F4EF] dark:bg-[#0C1116]">
-        <BrandMark size={52} />
-        <p className="text-xs font-semibold tracking-wide text-slate-400">Loading Aaj-Kal…</p>
+      <div className="studio-desk flex h-full w-full flex-col items-center justify-center gap-4">
+        <BrandMark size={56} />
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-stone-500">Opening Samvaad…</p>
       </div>
     );
   }
